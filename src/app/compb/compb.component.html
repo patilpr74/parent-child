@@ -1,0 +1,156 @@
+<!-- src/app/compb/compb.component.html -->
+<div class="row gy-3">
+  <div class="col-12">
+    <p class="alert alert-primary text-center"><b>Parent message:</b> {{ getMsgFromParent }}</p>
+  </div>
+
+  <div class="col-md-6" *ngIf="meeting">
+    <p class="alert alert-success">
+      <b>Meeting:</b> The meeting titled {{meeting.title}} will take place on {{meeting.schedule.date}} at {{meeting.schedule.time}} in {{meeting.schedule.location.room}}, {{meeting.schedule.location.city}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="student">
+    <p class="alert alert-info">
+      <b>Student:</b> {{student.name}} scored {{student.grades.subjects[0].marks}} in {{student.grades.subjects[0].name}} and {{student.grades.subjects[1].marks}} in {{student.grades.subjects[1].name}}, overall {{student.grades.overall}}%.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="employee">
+    <p class="alert alert-warning">
+      <b>Employee:</b> {{employee.info.name}} works as a {{employee.info.position}} in {{employee.info.department.name}} (Floor {{employee.info.department.floor}}).
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="booking">
+    <p class="alert alert-danger">
+      <b>Booking:</b> Passenger {{booking.passenger.name}} ({{booking.passenger.age}}) is flying from {{booking.trip.from}} to {{booking.trip.to}} on {{booking.trip.date}}, Seat {{booking.trip.seat.number}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="course">
+    <p class="alert alert-success">
+      <b>Course:</b> "{{course.title}}" runs for {{course.duration}} taught by {{course.instructor.name}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="order">
+    <p class="alert alert-info">
+      <b>Order:</b> {{order.customer.name}} purchased {{order.items[0].name}} and {{order.items[1].name}} for ₹{{order.total}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="playlist">
+    <p class="alert alert-warning">
+      <b>Playlist:</b> {{playlist.createdBy}}’s "{{playlist.name}}" includes "{{playlist.songs[0].title}}" by {{playlist.songs[0].artist}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="enrollment">
+    <p class="alert alert-danger">
+      <b>Enrollment:</b> {{enrollment.student.name}} is enrolled in {{enrollment.student.program.name}} (Advisor: {{enrollment.advisor.name}}).
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="patientRecord">
+    <p class="alert alert-success">
+      <b>Patient:</b> {{patientRecord.name}} visited {{patientRecord.visit.doctor.name}} ({{patientRecord.visit.doctor.department}}) on {{patientRecord.visit.date}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="transaction">
+    <p class="alert alert-info">
+      <b>Transaction:</b> {{transaction.account.holder}} {{transaction.details.type}}ed ₹{{transaction.details.amount}} at {{transaction.details.branch.name}} branch.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="product">
+    <p class="alert alert-warning">
+      <b>Product:</b> {{product.name}} ({{product.manufacturer.brand}}) costs ₹{{product.price}} and has rating {{product.reviews.rating}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="movie">
+    <p class="alert alert-danger">
+      <b>Movie:</b> {{movie.info.title}} directed by {{movie.info.director.name}} released in {{movie.info.release.year}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="shipment">
+    <p class="alert alert-success">
+      <b>Shipment:</b> Tracking ID {{shipment.trackingId}} to {{shipment.destination.city}} is {{shipment.status.current}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="admission">
+    <p class="alert alert-info">
+      <b>Admission:</b> {{admission.student.name}} admitted to {{admission.college.name}} for {{admission.college.course}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="conference">
+    <p class="alert alert-warning">
+      <b>Conference:</b> {{conference.name}} {{conference.year}} in {{conference.location.city}} with speakers {{conference.speakers[0].name}} and {{conference.speakers[1].name}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="invoice">
+    <p class="alert alert-danger">
+      <b>Invoice:</b> {{invoice.customer.name}} billed ₹{{invoice.billing.total}} on {{invoice.date}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="orderNow">
+    <p class="alert alert-success">
+      <b>OrderNow:</b> {{orderNow.customer.name}} ordered {{orderNow.items.length}} items, total ₹{{orderNow.totalAmount}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="ticket">
+    <p class="alert alert-info">
+      <b>Ticket:</b> {{ticket.passenger.name}} travels from {{ticket.flight.route.from}} to {{ticket.flight.route.to}} on {{ticket.date}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="transactionBank">
+    <p class="alert alert-warning">
+      <b>Bank Txn:</b> {{transactionBank.sender.name}} transferred ₹{{transactionBank.amount}} to {{transactionBank.receiver.name}} on {{transactionBank.date}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="productSell">
+    <p class="alert alert-danger">
+      <b>ProductSell:</b> {{productSell.title}} with {{productSell.specs.processor}} & {{productSell.specs.storage}} costs ₹{{productSell.price}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="guestBook">
+    <p class="alert alert-success">
+      <b>Guest:</b> {{guestBook.guest.name}} stayed {{guestBook.guest.nights}} nights at {{guestBook.hotel.name}}, {{guestBook.hotel.city}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="cart">
+    <p class="alert alert-info">
+      <b>Cart:</b> {{cart.user.name}} has {{cart.items.length}} items totalling ₹{{cart.total}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="restaurantOrder">
+    <p class="alert alert-warning">
+      <b>Restaurant:</b> {{restaurantOrder.customer.name}} (Table {{restaurantOrder.customer.table}}) ordered {{restaurantOrder.items[0].name}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="classSchedule">
+    <p class="alert alert-danger">
+      <b>Class:</b> {{classSchedule.subject}} by {{classSchedule.teacher.name}} from {{classSchedule.time.start}} to {{classSchedule.time.end}}.
+    </p>
+  </div>
+
+  <div class="col-md-6" *ngIf="ecommerceOrder">
+    <p class="alert alert-success">
+      <b>E-commerce:</b> {{ecommerceOrder.customer.name}} ordered {{ecommerceOrder.items[0].name}} and {{ecommerceOrder.items[1].name}}, paid via {{ecommerceOrder.payment.mode}}.
+    </p>
+  </div>
+</div>

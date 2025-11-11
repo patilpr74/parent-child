@@ -1,0 +1,33 @@
+<!-- src/app/compa/compa.component.html -->
+<div class="container mt-4">
+
+  <!-- 🧩 Parent Card -->
+  <mat-card class="mat-elevation-z3 p-3 parent-card">
+    <h2 class="text-center text-primary">📦 Parent (CompA)</h2>
+    <p class="alert alert-info text-center">{{ msgForChild }}</p>
+
+    <!-- Left: CompB for 25 Object Tasks -->
+    <app-compb
+      [getMsgFromParent]="msgForChild"
+      [meeting]="meeting" [student]="student" [employee]="employee" [booking]="booking"
+      [course]="course" [order]="order" [playlist]="playlist" [enrollment]="enrollment"
+      [patientRecord]="patientRecord" [transaction]="transaction" [product]="product"
+      [movie]="movie" [shipment]="shipment" [admission]="admission" [conference]="conference"
+      [invoice]="invoice" [orderNow]="orderNow" [ticket]="ticket" [transactionBank]="transactionBank"
+      [productSell]="productSell" [guestBook]="guestBook" [cart]="cart" [restaurantOrder]="restaurantOrder"
+      [classSchedule]="classSchedule" [ecommerceOrder]="ecommerceOrder">
+    </app-compb>
+  </mat-card>
+
+  <!-- 🧾 Divider -->
+  <hr class="my-4">
+
+  <!-- 🧩 CompC for String Interpolation Tasks -->
+  <mat-card class="mat-elevation-z3 p-3 parent-card">
+    <h2 class="text-center text-warning">🧾 String Interpolation Tasks (CompC)</h2>
+    <p class="alert alert-success text-center">{{ msgForCompC }}</p>
+
+    <app-compc [stringTasks]="stringTasks"></app-compc>
+  </mat-card>
+
+</div>
