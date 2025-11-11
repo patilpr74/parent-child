@@ -3,7 +3,7 @@
 
   <!-- 🧩 Parent Card -->
   <mat-card class="mat-elevation-z3 p-3 parent-card">
-    <h2 class="text-center text-primary">📦 Parent (CompA)</h2>
+    <h2 class="text-center text-primary">📦 Nested Objects Parent-Child</h2>
     <p class="alert alert-info text-center">{{ msgForChild }}</p>
 
     <!-- Left: CompB for 25 Object Tasks -->
@@ -24,7 +24,7 @@
 
   <!-- 🧩 CompC for String Interpolation Tasks -->
   <mat-card class="mat-elevation-z3 p-3 parent-card">
-    <h2 class="text-center text-warning">🧾 String Interpolation Tasks (CompC)</h2>
+    <h2 class="text-center text-warning">🧾 String Interpolation Parent-Child</h2>
     <p class="alert alert-success text-center">{{ msgForCompC }}</p>
 
     <app-compc [stringTasks]="stringTasks"></app-compc>
